@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimise ta présence en ligne - Hedacademy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #3C6FA0;
+            --primary-dark: #2c5180;
+            --secondary: #D0F4FB;
+            --accent: #3C6FA0;
+            --dark: #1e293b;
+            --light: #D0F4FB;
+            --text: #334155;
+            --border: #B8E5F5;
+        }
+</parameter>
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: var(--text);
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+</parameter>
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* COVER PAGE */
+        .cover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 8rem 2rem;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .cover h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .cover .subheading {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .cover-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.95rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .edition {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-top: 2rem;
+        }
+
+        /* TABLE OF CONTENTS */
+        .toc {
+            background: white;
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .toc h2 {
+            color: var(--dark);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        .toc-list {
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .toc-item {
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(90deg, var(--light) 0%, white 100%);
+            border-left: 4px solid var(--primary);
+            border-radius: 0.3rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .toc-item:hover {
+            background: linear-gradient(90deg, #e0e7ff 0%, white 100%);
+            transform: translateX(8px);
+        }
+
+        /* CHAPTER STYLES */
+        .chapter {
+            background: white;
+            margin: 3rem 0;
+            padding: 3rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .chapter-header {
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chapter-number {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .chapter h1 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin: 0.5rem 0;
+        }
+
+        .chapter h2 {
+            color: var(--primary);
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            position: relative;
+            padding-left: 0;
+        }
+
+        .chapter h2::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--secondary);
+            border-radius: 2px;
+            display: none;
+        }
+
+        .chapter h3 {
+            color: var(--dark);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #eef2ff 0%, #fce7f3 100%);
+            border-left: 4px solid var(--secondary);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0.5rem;
+            font-style: italic;
+            color: var(--dark);
+        }
+
+        .quote-box {
+            background: var(--light);
+            border: 2px solid var(--primary);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            left: 1rem;
+            top: -0.5rem;
+            font-size: 3rem;
+            color: var(--primary);
+            opacity: 0.3;
+        }
+
+        .steps {
+            margin: 2rem 0;
+        }
+
+        .step {
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            align-items: start;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .list-highlight {
+            background: white;
+            border: 2px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .list-highlight ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .list-highlight li {
+            padding: 0.7rem 0;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .list-highlight li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .template-box {
+            background: #f3f4f6;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin: 2rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: auto;
+        }
+
+        .template-box code {
+            color: var(--primary);
+        }
+
+        .key-points {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dbeafe 100%);
+            border: 2px solid var(--primary);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin: 2rem 0;
+        }
+
+        .key-points h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .key-points ul {
+            list-style: none;
+        }
+
+        .key-points li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .key-points li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .workflow {
+            background: white;
+            border: 2px solid var(--primary);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin: 2rem 0;
+            font-family: monospace;
+            line-height: 2;
+        }
+
+        .divider {
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            margin: 3rem 0;
+            border-radius: 2px;
+        }
+
+</parameter>
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .cover h1 {
+                font-size: 2.5rem;
+            }
+
+            .chapter {
+                padding: 1.5rem;
+            }
+
+            .chapter h1 {
+                font-size: 1.8rem;
+            }
+
+            .chapter h2 {
+                font-size: 1.4rem;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* PRINT STYLES */
+        @media print {
+            .chapter {
+                page-break-inside: avoid;
+            }
+        }
+</parameter>
+    </style>
+</head>
+<body>
+</parameter>
+
+    <!-- COVER -->
+    <div class="cover">
+        <h1>Optimise ta présence en ligne</h1>
+        <p class="subheading">Le guide complet pour devenir le prof de maths incontournable de ta ville</p>
+        <div class="cover-badges">
+            <div class="badge">✓ Construis ton personal branding en 7 jours</div>
+            <div class="badge">✓ Domine la recherche locale Google</div>
+            <div class="badge">✓ Crée du contenu qui attire sans y passer des heures</div>
+            <div class="badge">✓ Automatise ta machine à prospects</div>
+        </div>
+        <p class="edition"><strong>Guide pratique - Édition 2025</strong></p>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="toc">
+        <h2>Sommaire</h2>
+        <div class="toc-list">
+            <div class="toc-item">Introduction - Pourquoi ta présence en ligne est ton meilleur commercial</div>
+            <div class="toc-item">Chapitre 1 - Poser les fondations de ton personal branding</div>
+            <div class="toc-item">Chapitre 2 - Créer une vitrine qui convertit (sans coder)</div>
+            <div class="toc-item">Chapitre 3 - Dominer la recherche locale</div>
+            <div class="toc-item">Chapitre 4 - LinkedIn : le canal sous-exploité par les profs</div>
+            <div class="toc-item">Chapitre 5 - Créer du contenu qui attire (sans y passer 10h/semaine)</div>
+            <div class="toc-item">Chapitre 6 - Automatiser ta machine à prospects</div>
+            <div class="toc-item">Conclusion - Ton plan d'action sur 30 jours</div>
+            <div class="toc-item">Bonus - Ressources Hedacademy pour aller plus loin</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- INTRODUCTION -->
+        <div class="chapter">
+            <div class="chapter-header">
+                <div class="chapter-number">Introduction</div>
+                <h1>Pourquoi ta présence en ligne est ton meilleur commercial</h1>
+            </div>
+            
+            <p>Soyons directs : <strong>80% des parents cherchent un prof sur Google</strong> avant de passer par le bouche-à-oreille. Ce chiffre devrait te faire réfléchir. Parce qu'aujourd'hui, si tu n'existes pas en ligne, tu n'existes pas dans la tête des parents qui cherchent un prof de maths pour leur enfant.</p>
+
+            <p>Le bouche-à-oreille fonctionne encore, bien sûr. Mais il a un défaut majeur : tu ne le contrôles pas. Tu dépends entièrement de la bonne volonté de tes élèves actuels et de leurs parents. Et quand l'été arrive, quand un élève déménage, quand un contrat se termine... tu repars de zéro.</p>
+
+            <div class="highlight-box">
+                Le prof qui apparaît en premier sur Google n'est pas forcément le meilleur. C'est celui qui a compris comment fonctionne le système.
+            </div>
+
+            <p>La bonne nouvelle ? <strong>Construire une présence en ligne solide n'est ni compliqué, ni chronophage.</strong> Il suffit de comprendre les bons leviers et de les actionner dans le bon ordre.</p>
+
+            <h2>Ce que tu vas apprendre dans ce guide</h2>
+            <ul class="list-highlight">
+                <li><strong>Comment te positionner</strong> pour te différencier des 50 autres profs de ta ville</li>
+                <li><strong>Comment créer une vitrine professionnelle</strong> en moins de 2 heures, sans toucher une ligne de code</li>
+                <li><strong>Comment apparaître en premier</strong> quand un parent tape « prof de maths + [ta ville] » sur Google</li>
+                <li><strong>Comment utiliser LinkedIn</strong> (oui, LinkedIn) pour décrocher des élèves</li>
+                <li><strong>Comment créer du contenu</strong> qui attire sans y passer ta vie</li>
+                <li><strong>Comment automatiser le suivi</strong> de tes prospects pour ne plus jamais en perdre un</li>
+            </ul>
+
+            <p>À la fin de ce guide, tu auras un <strong>plan d'action concret sur 30 jours</strong>. Pas de théorie abstraite. Des actions précises, dans l'ordre, avec les outils gratuits pour les mettre en place.</p>
+
+            <div class="quote-box">Prêt à devenir le prof de maths incontournable de ta ville ? C'est parti.</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- CHAPTER 1 -->
+        <div class="chapter">
+            <div class="chapter-header">
+                <div class="chapter-number">Chapitre 1</div>
+                <h1>Poser les fondations de ton personal branding</h1>
+            </div>
+
+            <p>Avant de créer un site, un profil LinkedIn ou de publier du contenu, tu dois répondre à une question fondamentale : <strong>pourquoi un parent choisirait-il TOI plutôt qu'un autre prof ?</strong></p>
+
+            <p>Cette question peut sembler inconfortable. Mais elle est la clé de tout ce qui suit. Parce que si ta réponse est « parce que je suis un bon prof », tu as un problème : c'est ce que disent aussi les 50 autres profs de ta ville.</p>
+
+            <h2>Généraliste vs Spécialiste : le choix qui change tout</h2>
+
+            <p><strong>Le généraliste dit :</strong> « Je donne des cours de maths à tous les niveaux, du collège à la prépa. »</p>
+            <p>C'est rassurant, ça ratisse large... mais ça ne différencie pas.</p>
+
+            <p><strong>Le spécialiste dit :</strong> « Je prépare les élèves de Terminale au Bac avec une méthode qui a fait ses preuves : 92% de mes élèves ont gagné au moins 3 points sur leur moyenne. »</p>
+            <p>C'est précis, c'est mémorable, c'est différenciant.</p>
+
+            <div class="highlight-box">
+                Dans un marché saturé, être spécifique est un superpouvoir. Mieux vaut être le n°1 dans une niche que le n°47 dans la masse.
+            </div>
+
+            <h3>Les niches les plus porteuses :</h3>
+            <div class="list-highlight">
+                <li><strong>Par niveau :</strong> Spécialiste Brevet, Expert Bac, Préparation aux concours</li>
+                <li><strong>Par profil :</strong> Élèves en difficulté, Élèves à haut potentiel, Adultes en reconversion</li>
+                <li><strong>Par méthode :</strong> Approche visuelle, Pédagogie par le jeu, Préparation intensive</li>
+                <li><strong>Par format :</strong> Cours en ligne uniquement, Stages intensifs pendant les vacances</li>
+            </div>
+
+            <h2>Identifier ce qui te différencie vraiment</h2>
+
+            <p>Ta différenciation ne vient pas que de ton positionnement. Elle vient aussi de qui tu es, de ton parcours, de ta personnalité. Voici les questions à te poser :</p>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div><strong>Quel est ton parcours ?</strong> (Agrégé, ingénieur reconverti, ancien élève en difficulté devenu prof...)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div><strong>Quelle est ta méthode signature ?</strong> (Ce que tu fais différemment des autres)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div><strong>Quels résultats concrets as-tu obtenus ?</strong> (Notes, mentions, concours réussis...)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div><strong>Quelle est ta personnalité ?</strong> (Patient, dynamique, exigeant mais bienveillant...)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div><strong>As-tu une histoire personnelle avec les maths ?</strong> (Un déclic, une transformation...)</div>
+                </div>
+            </div>
+
+            <div class="quote-box">Exercice pratique : Prends 15 minutes maintenant pour répondre à ces 5 questions par écrit. Ces réponses seront la matière première de tout ton positionnement.</div>
+
+            <h2>Construire ton pitch élève en 30 secondes</h2>
+
+            <p>Ton pitch, c'est ce que tu réponds quand quelqu'un te demande « Tu fais quoi dans la vie ? » ou quand un parent te contacte pour la première fois. Il doit être <strong>clair, mémorable et donner envie d'en savoir plus.</strong></p>
+
+            <div class="template-box">
+                <strong>La formule magique :</strong><br><br>
+                J'aide <code>[CIBLE PRÉCISE]</code> à <code>[RÉSULTAT CONCRET]</code> grâce à <code>[MA MÉTHODE/MON APPROCHE]</code>
+            </div>
+
+            <h3>Exemples concrets :</h3>
+            <ul class="list-highlight">
+                <li>« J'aide les élèves de Terminale stressés par le Bac à gagner 4 points sur leur moyenne grâce à une méthode basée sur la compréhension plutôt que le par cœur. »</li>
+                <li>« J'accompagne les adultes en reconversion à maîtriser les maths nécessaires pour leurs concours, même s'ils n'y ont pas touché depuis 15 ans. »</li>
+                <li>« Je transforme les élèves qui détestent les maths en élèves qui comprennent enfin, grâce à une approche visuelle et des exemples concrets. »</li>
+            </ul>
+
+            <div class="key-points">
+                <h4>Ce qu'il faut retenir</h4>
+                <ul>
+                    <li>Choisis une spécialisation plutôt que de rester généraliste</li>
+                    <li>Identifie tes 3 éléments différenciants (parcours, méthode, résultats)</li>
+                    <li>Rédige un pitch de 30 secondes que tu pourras réutiliser partout</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- CHAPTER 2 -->
+        <div class="chapter">
+            <div class="chapter-header">
+                <div class="chapter-number">Chapitre 2</div>
+                <h1>Créer une vitrine qui convertit (sans coder)</h1>
+            </div>
+
+            <p>Ta présence en ligne a besoin d'un point central, un endroit où tu contrôles le message et où les parents peuvent te contacter directement. <strong>Bonne nouvelle : tu n'as pas besoin de savoir coder ni de dépenser des centaines d'euros.</strong></p>
+
+            <h2>Option 1 : Ta fiche Google Business (gratuit, 30 min)</h2>
+
+            <p>C'est le minimum vital. Une fiche Google Business bien optimisée te fait apparaître dans les recherches locales et sur Google Maps. <strong>Et c'est 100% gratuit.</strong></p>
+
+            <h3>Les étapes pour créer ta fiche :</h3>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div>Va sur <strong>business.google.com</strong> et connecte-toi avec ton compte Google</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div>Clique sur « Gérer » puis « Ajouter une fiche d'établissement »</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div><strong>Nom :</strong> [Ton Prénom] - Cours de Maths [Ta Ville]</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div><strong>Catégorie :</strong> « Service de tutorat » ou « Professeur particulier »</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div><strong>Zone desservie :</strong> indique les villes/quartiers où tu te déplaces</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div>Ajoute ton <strong>numéro de téléphone</strong> et ton <strong>email</strong></div>
+                </div>
+                <div class="step">
+                    <div class="step-number">7</div>
+                    <div>Valide ta fiche (Google t'enverra un code)</div>
+                </div>
+            </div>
+
+            <h3>Optimisations essentielles :</h3>
+            <ul class="list-highlight">
+                <li><strong>Description :</strong> Reprends ton pitch + tes spécialités + tes résultats (750 caractères max)</li>
+                <li><strong>Photos :</strong> Ajoute une photo pro de toi (souriant, cadre épaules)</li>
+                <li><strong>Horaires :</strong> Indique tes disponibilités (ça rassure les parents)</li>
+                <li><strong>Services :</strong> Liste tes offres (cours individuel, stage intensif, préparation Bac...)</li>
+                <li><strong>Posts :</strong> Publie régulièrement des actualités (1x/mois minimum)</li>
+            </ul>
+
+            <h2>Les 5 éléments indispensables de ta vitrine</h2>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div><strong>Une accroche qui parle au parent</strong> - Pas « Professeur expérimenté propose cours » mais « Votre enfant bloque en maths ? Je l'aide à comprendre (vraiment) et à reprendre confiance. »</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div><strong>Ta méthode en 3 points</strong> - Explique concrètement comment tu travailles.</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div><strong>Des témoignages</strong> - Même 2-3 suffisent. Format idéal : Prénom + niveau + résultat.</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div><strong>Tes tarifs</strong> - Oui, affiche-les. Ça filtre les prospects et montre ta transparence.</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div><strong>Un appel à l'action clair</strong> - « Réservez votre premier cours d'essai gratuit »</div>
+                </div>
+            </div>
+
+            <h3>Template de description pour ta fiche Google :</h3>
+            <div class="template-box">
+<strong>[ACCROCHE]</strong> Votre enfant bloque en maths ? Il manque de confiance avant les contrôles ?<br><br>
+
+<strong>[TA SOLUTION]</strong> Je suis [Prénom], prof de maths spécialisé(e) dans [TA NICHE]. J'aide les élèves de [NIVEAU] à [RÉSULTAT CONCRET].<br><br>
+
+<strong>[TA MÉTHODE]</strong> Mon approche :
+- Je commence par identifier les lacunes réelles
+- J'explique avec des exemples du quotidien
+- Je fais pratiquer jusqu'à l'autonomie<br><br>
+
+<strong>[PREUVES]</strong> Résultats : [X]% de mes élèves ont progressé d'au moins [Y] points.<br><br>
+
+<strong>[OFFRE]</strong> Premier cours d'essai offert. Tarif : [XX] euros/h (éligible crédit d'impôt 50%).<br><br>
+
+<strong>[CTA]</strong> Contactez-moi au [NUMÉRO] ou par email à [EMAIL]
+            </div>
+
+            <div class="key-points">
+                <h4>Ce qu'il faut retenir</h4>
+                <ul>
+                    <li>Crée ta fiche Google Business en priorité (gratuit, impact immédiat)</li>
+                    <li>Inclus les 5 éléments clés : accroche, méthode, témoignages, tarifs, CTA</li>
+                    <li>Utilise le template fourni pour ne rien oublier</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- CHAPTER 3 -->
+        <div class="chapter">
+            <div class="chapter-header">
+                <div class="chapter-number">Chapitre 3</div>
+                <h1>Dominer la recherche locale</h1>
+            </div>
+
+            <p>Quand un parent cherche « prof de maths Lyon » ou « cours particuliers maths Bordeaux », où apparais-tu ? <strong>Si tu n'es pas dans les 3 premiers résultats, tu es invisible.</strong></p>
+
+            <h2>Comprendre comment Google classe les profs</h2>
+
+            <p>Google utilise 3 critères principaux pour classer les fiches locales :</p>
+
+            <ul class="list-highlight">
+                <li><strong>La pertinence :</strong> Est-ce que ta fiche correspond à ce que cherche l'utilisateur ?</li>
+                <li><strong>La distance :</strong> Est-ce que tu es proche géographiquement ?</li>
+                <li><strong>La notoriété :</strong> Est-ce que tu as des avis positifs ? Ton nom apparaît-il ailleurs ?</li>
+            </ul>
+
+            <p>Tu ne peux pas changer la distance. Mais tu peux <strong>maximiser la pertinence et la notoriété.</strong></p>
+
+            <h2>Les annuaires locaux qui comptent</h2>
+
+            <ul class="list-highlight">
+                <li><strong>PagesJaunes (pagesjaunes.fr) :</strong> Toujours utilisé par les parents</li>
+                <li><strong>Yelp (yelp.fr) :</strong> Moins connu mais bien référencé</li>
+                <li><strong>118712 (118712.fr) :</strong> Annuaire téléphonique en ligne</li>
+                <li><strong>Justacote (justacote.com) :</strong> Spécialisé dans le local</li>
+            </ul>
+
+            <div class="highlight-box">
+                Important : Utilise EXACTEMENT les mêmes informations partout (nom, adresse, téléphone).
+            </div>
+
+            <h2>Le nerf de la guerre : les avis Google</h2>
+
+            <p><strong>Les avis sont le facteur n°1 de classement local.</strong> Un prof avec 15 avis 5 étoiles apparaîtra toujours devant un prof sans avis.</p>
+
+            <div class="quote-box">Un avis Google vaut 10 fois plus qu'un témoignage sur ton site.</div>
+
+            <h3>Script de demande d'avis</h3>
+            <div class="template-box">
+Bonjour [Prénom du parent],<br><br>
+
+Je voulais vous remercier pour votre confiance ces derniers mois. Voir [Prénom de l'élève] progresser comme ça, c'est vraiment gratifiant !<br><br>
+
+J'ai une petite faveur à vous demander : si vous êtes satisfait(e), pourriez-vous me laisser un avis Google ? Ça m'aide énormément à être visible pour d'autres familles.<br><br>
+
+Voici le lien direct (ça prend 2 minutes) : <code>[LIEN]</code><br><br>
+
+Merci beaucoup,<br>
+[Ton prénom]
+            </div>
+
+            <div class="key-points">
+                <h4>Ce qu'il faut retenir</h4>
+                <ul>
+                    <li>Optimise ta fiche avec les bons mots-clés (prof maths + ville)</li>
+                    <li>Inscris-toi sur 3-5 annuaires locaux avec les mêmes infos</li>
+                    <li>Collecte activement les avis Google (objectif : 10 avis minimum)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- CHAPTER 4 -->
+        <div class="chapter">
+            <div class="chapter-header">
+                <div class="chapter-number">Chapitre 4</div>
+                <h1>LinkedIn : le canal sous-exploité par les profs</h1>
+            </div>
+
+            <p>« LinkedIn ? Mais c'est pour les commerciaux ! » Si tu penses ça, tu passes à côté d'une opportunité énorme. <strong>Les parents de tes futurs élèves sont sur LinkedIn.</strong></p>
+
+            <h2>Pourquoi LinkedIn fonctionne pour les profs</h2>
+
+            <ul class="list-highlight">
+                <li><strong>Audience qualifiée :</strong> Les parents CSP+ sont massivement sur LinkedIn</li>
+                <li><strong>Peu de concurrence :</strong> 99% des profs ne sont pas sur LinkedIn</li>
+                <li><strong>Crédibilité professionnelle :</strong> Un profil LinkedIn bien fait rassure</li>
+                <li><strong>Effet viral :</strong> Quand quelqu'un commente, tout son réseau le voit</li>
+            </ul>
+
+            <h2>Optimiser ton profil en mode acquisition</h2>
+
+            <ul class="list-highlight">
+                <li><strong>Photo :</strong> Pro mais souriante, pas de photo de vacances</li>
+                <li><strong>Titre :</strong> Oublie « Professeur de maths ». Utilise une accroche qui parle au parent.</li>
+                <li><strong>Résumé :</strong> Ton pitch + ta méthode + un appel à l'action</li>
+                <li><strong>Expériences :</strong> Mets en avant tes résultats chiffrés</li>
+            </ul>
+
+            <h3>Exemples de titres LinkedIn efficaces :</h3>
+            <ul class="list-highlight">
+                <li>J'aide les lycéens à réussir leur Bac de maths | +3 points de moyenne en 3 mois</li>
+                <li>Prof de maths spécialisé Brevet | La méthode qui transforme les « je suis nul en maths »</li>
+                <li>Cours de maths pour adultes en reconversion | Reprendre confiance, pas à pas</li>
+            </ul>
+
+            <h2>3 types de posts qui génèrent des demandes</h2>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div><strong>Le post « astuce pratique »</strong> - Partage une technique simple que les parents peuvent appliquer.</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div><strong>Le post « success story »</strong> - Raconte la transformation d'un élève (anonymisé).</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div><strong>Le post « mythe vs réalité »</strong> - Déconstruis une croyance limitante sur les maths.</div>
+                </div>
+            </div>
+
+            <div class="key-points">
+                <h4>Ce qu'il faut retenir</h4>
+                <ul>
+                    <li>Optimise ton titre LinkedIn avec une accroche orientée parent</li>
+                    <li>Publie 1-2x par semaine (astuce, success story ou mythe)</li>
+                    <li>Contacte directement les parents avec une approche personnalisée</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- CHAPTER 5 -->
+        <div class="chapter">
+            <div class="chapter-header">
+                <div class="chapter-number">Chapitre 5</div>
+                <h1>Créer du contenu qui attire (sans y passer 10h/semaine)</h1>
+            </div>
+
+            <p>« Je n'ai pas le temps de créer du contenu. » <strong>La bonne nouvelle : tu n'as pas besoin de devenir YouTubeur.</strong> Avec 2-3 heures par semaine, tu peux te démarquer. Le secret ? La méthode du recyclage.</p>
+
+            <h2>Le format mini-cours : ton contenu signature</h2>
+
+            <p>Le mini-cours, c'est un contenu court (2-5 minutes en vidéo, 200-500 mots en texte) qui explique UNE notion précise. C'est le format idéal parce qu'il :</p>
+
+            <ul class="list-highlight">
+                <li>Démontre ton expertise en action</li>
+                <li>Apporte de la valeur immédiate</li>
+                <li>Est facile à produire</li>
+                <li>Se recycle facilement sur plusieurs plateformes</li>
+            </ul>
+
+            <h2>La méthode du recyclage : 1 contenu → 4 plateformes</h2>
+
+            <p><strong>Tu crées 1 fois, tu publies 4 fois.</strong> C'est la règle d'or du créateur efficace.</p>
+
+            <h3>Exemple : Tu crées une vidéo de 3 minutes sur les équations du second degré.</h3>
+
+            <ul class="list-highlight">
+                <li><strong>YouTube :</strong> Tu publies la vidéo complète</li>
+                <li><strong>Instagram/TikTok :</strong> Tu extrais le passage le plus percutant (30-60 sec)</li>
+                <li><strong>LinkedIn :</strong> Tu rédiges un post texte résumant la méthode</li>
+                <li><strong>Google Business :</strong> Tu crées un post avec une image tirée de la vidéo</li>
+            </ul>
+
+            <h2>Ton calendrier éditorial minimaliste</h2>
+
+            <div class="list-highlight">
+                <li><strong>Semaine 1 :</strong> 1 mini-cours vidéo (1h total)</li>
+                <li><strong>Semaine 2 :</strong> Recyclage sur les autres plateformes (30 min)</li>
+                <li><strong>Semaine 3 :</strong> 1 post LinkedIn success story ou astuce (30 min)</li>
+                <li><strong>Semaine 4 :</strong> 1 post Google Business + réponses aux commentaires (15 min)</li>
+            </ul>
+
+            <p><strong>Total : environ 2h par semaine.</strong> C'est suffisant pour te différencier de 99% des profs.</p>
+
+            <div class="key-points">
+                <h4>Ce qu'il faut retenir</h4>
+                <ul>
+                    <li>Concentre-toi sur le format mini-cours (2-5 min, une notion)</li>
+                    <li>Recycle chaque contenu sur 4 plateformes</li>
+                    <li>Limite-toi à 2h/semaine de création de contenu</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- CHAPTER 6 -->
+        <div class="chapter">
+            <div class="chapter-header">
+                <div class="chapter-number">Chapitre 6</div>
+                <h1>Automatiser ta machine à prospects</h1>
+            </div>
+
+            <p>Tu as optimisé ta présence en ligne. Les prospects arrivent. Mais combien en perds-tu parce que tu oublies de relancer ou que tu réponds trop tard ?</p>
+
+            <h2>Étape 1 : Un formulaire de contact intelligent</h2>
+
+            <h3>Outils recommandés (gratuits) :</h3>
+            <ul class="list-highlight">
+                <li><strong>Tally (tally.so) :</strong> Gratuit, illimité, intégrations faciles</li>
+                <li><strong>Typeform (typeform.com) :</strong> Plus joli, 10 réponses/mois en gratuit</li>
+                <li><strong>Google Forms :</strong> Basique mais efficace et gratuit</li>
+            </ul>
+
+            <h3>Les questions à poser :</h3>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div>Prénom du parent + Prénom de l'enfant</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div>Niveau de l'élève (menu déroulant)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div>Objectif principal</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div>Disponibilités préférées</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div>Comment nous avez-vous connu ?</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div>Email et téléphone</div>
+                </div>
+            </div>
+
+            <h2>Étape 2 : Automatiser les relances avec Brevo</h2>
+
+            <p>Brevo (ex-Sendinblue) est gratuit jusqu'à 300 emails/jour. Configure une séquence de 3 emails automatiques :</p>
+
+            <div class="list-highlight">
+                <li><strong>Email 1 - Immédiat :</strong> Merci + je vous recontacte sous 24h</li>
+                <li><strong>Email 2 - J+3 :</strong> Relance douce si pas de réponse</li>
+                <li><strong>Email 3 - J+7 :</strong> Dernier message + porte ouverte pour plus tard</li>
+            </div>
+
+            <h2>Étape 3 : Le workflow n8n pour les pros</h2>
+
+            <div class="workflow">
+[Trigger: Nouveau formulaire Tally]<br>
+↓<br>
+[Action: Ajouter dans Google Sheets]<br>
+↓<br>
+[Action: Envoyer Email 1 via Brevo]<br>
+↓<br>
+[Délai: Attendre 3 jours]<br>
+↓<br>
+[Condition: A-t-il répondu ?]<br>
+|| OUI → [Fin]<br>
+|| NON → [Envoyer Email 2] → [Attendre 4j] → [Envoyer Email 3]
+            </div>
+
+            <div class="key-points">
+                <h4>Ce qu'il faut retenir</h4>
+                <ul>
+                    <li>Utilise un formulaire intelligent (Tally) pour qualifier tes prospects</li>
+                    <li>Automatise tes relances avec une séquence de 3 emails (Brevo)</li>
+                    <li>Suis tes prospects dans un Google Sheet ou un workflow n8n</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- CONCLUSION -->
+        <div class="chapter">
+            <div class="chapter-header">
+                <div class="chapter-number">Conclusion</div>
+                <h1>Ton plan d'action sur 30 jours</h1>
+            </div>
+
+            <h2>Semaine 1 : Les fondations</h2>
+            <ul class="list-highlight">
+                <li>Définis ton positionnement (généraliste vs spécialiste)</li>
+                <li>Écris ton pitch de 30 secondes</li>
+                <li>Crée ta fiche Google Business</li>
+                <li>Rédige ta description avec le template fourni</li>
+            </ul>
+
+            <h2>Semaine 2 : La visibilité locale</h2>
+            <ul class="list-highlight">
+                <li>Inscris-toi sur 3 annuaires locaux</li>
+                <li>Demande 3 avis Google</li>
+                <li>Crée/optimise ton profil LinkedIn</li>
+                <li>Publie ton premier post LinkedIn</li>
+            </ul>
+
+            <h2>Semaine 3 : Le contenu</h2>
+            <ul class="list-highlight">
+                <li>Crée ta première vidéo mini-cours</li>
+                <li>Recycle sur les autres plateformes</li>
+                <li>Planifie tes 4 prochains contenus</li>
+                <li>Installe Canva et CapCut</li>
+            </ul>
+
+            <h2>Semaine 4 : L'automatisation</h2>
+            <ul class="list-highlight">
+                <li>Crée ton formulaire avec Tally</li>
+                <li>Configure Brevo et ta séquence emails</li>
+                <li>Crée ton Google Sheet de suivi</li>
+                <li>Connecte le tout</li>
+            </ul>
+
+            <h2>Les métriques à suivre</h2>
+            <ul class="list-highlight">
+                <li><strong>Vues de ta fiche Google Business</strong></li>
+                <li><strong>Nombre de demandes de contact</strong></li>
+                <li><strong>Taux de conversion :</strong> demandes → élèves</li>
+                <li><strong>Source des prospects</strong></li>
+                <li><strong>Nombre d'avis Google</strong> (+2/mois)</li>
+            </ul>
+
+            <div class="quote-box">Ce qui se mesure s'améliore.</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- BONUS -->
+        <div class="chapter">
+            <div class="chapter-header">
+                <div class="chapter-number">Bonus</div>
+                <h1>Ressources Hedacademy pour aller plus loin</h1>
+            </div>
+
+            <p>Tu as maintenant les outils pour attirer plus d'élèves. Mais comment les garder ? Comment les faire progresser plus vite ? C'est là qu'Hedacademy peut t'aider.</p>
+
+            <h2>Qui est Hedacademy ?</h2>
+
+            <p>Hedacademy est une plateforme d'apprentissage des mathématiques créée avec une mission simple : <strong>faire aimer les maths pour mieux réussir.</strong> Notre promesse ? Les maths avec le sourire.</p>
+
+            <p>Nous avons développé plus de 500 ressources pédagogiques (cours vidéo, exercices, quiz, fiches de révision) utilisées par des milliers d'élèves du collège au lycée.</p>
+
+            <h2>Le programme Partenaires Hedacademy</h2>
+
+            <div class="list-highlight">
+                <li>Accès premium à toute la bibliothèque de ressources</li>
+                <li>Jusqu'à 10 comptes élèves liés à ton compte</li>
+                <li>Dashboard de suivi de tes élèves</li>
+                <li>Badge « Partenaire Hedacademy » pour tes profils</li>
+                <li>Commission de 20% sur les abonnements générés</li>
+                <li>Support prioritaire</li>
+            </div>
+
+            <div class="highlight-box">
+                Intéressé(e) ? Réponds « PARTENAIRE » à cet email.
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+</parameter>
